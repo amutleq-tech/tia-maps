@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ecb4a4"/>
+      <stop offset="1" stop-color="#98644f"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="#171514"/>
+  <path d="M20 86 45 47l15 21 16-31 32 49v15H20z" fill="url(#sand)" opacity=".8"/>
+  <circle cx="92" cy="31" r="9" fill="#ddb979"/>
+  <text x="64" y="101" fill="#fff1df" font-family="sans-serif" font-size="31" font-weight="700" text-anchor="middle">تيا</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "name": "خرائط تيا للمناطق الأثرية الصحراوية",
+  "short_name": "TIA MAPS",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#11100f",
+  "theme_color": "#11100f",
+  "description": "دفتر ميداني عربي يعمل محلياً مع وسم واضح للبيانات التجريبية.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

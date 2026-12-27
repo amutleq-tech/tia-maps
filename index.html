@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="خرائط تيا للمناطق الأثرية الصحراوية — دفتر ميداني يعمل دون اتصال.">
+  <title>خرائط تيا | TIA MAPS</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://tiles.openfreemap.org">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+  <style>
+    :root{color-scheme:dark;--bg:#11100f;--panel:rgba(27,25,24,.86);--line:rgba(255,255,255,.09);--text:#f6efe7;--muted:#aaa098;--rose:#e9a9a3;--gold:#ddb979;--green:#a2b89b}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 6%,#55332d 0,transparent 32%),radial-gradient(ellipse at 85% 80%,#403322 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Arabic",Arial,sans-serif;min-height:100vh}
+    button,input,select{font:inherit}button{color:inherit;cursor:pointer}.app{height:100dvh;min-height:580px;display:grid;grid-template-rows:66px 1fr;overflow:hidden}.topbar{z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(20,19,18,.8);backdrop-filter:blur(20px)}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#ecb4a4,#98644f);display:grid;place-items:center;color:#241917;font-weight:700;font-size:19px;box-shadow:0 6px 24px #b9785738}.brand h1{font-size:15px;margin:0;font-weight:700}.brand small{color:var(--muted);display:block;font-size:10px;letter-spacing:1.6px;direction:ltr;text-align:right}.top-actions{display:flex;align-items:center;gap:9px}.status{font-size:11px;color:var(--green);padding:7px 11px;border:1px solid #a2b89b38;border-radius:20px}.status.offline{color:var(--gold);border-color:#ddb97950}.icon-btn,.btn{border:1px solid var(--line);border-radius:10px;background:#ffffff0a;padding:9px 12px;font-size:12px}.main{position:relative;min-height:0}.map-wrap{position:absolute;inset:0;background:linear-gradient(145deg,#332c26,#1b1a18 44%,#4b3830);overflow:hidden}.map-wrap:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 40%,#100e0d79 100%)}#map{position:absolute;inset:0;display:none}.maplibre-ready #map{display:block}.maplibre-ready .fallback{display:none}.fallback{position:absolute;inset:0;overflow:hidden;background-image:radial-gradient(ellipse at 34% 62%,#97745a2a 0,transparent 32%),radial-gradient(ellipse at 80% 28%,#b9846233 0,transparent 27%),linear-gradient(27deg,transparent 49.7%,#e2bf8c14 50%,transparent 50.3%),linear-gradient(139deg,transparent 49.6%,#e2bf8c12 50%,transparent 50.4%);background-size:cover}.contour{position:absolute;border:1px solid #d7b8871a;border-radius:49%;transform:rotate(-20deg);width:70vw;height:42vw;left:7%;top:21%}.contour:nth-child(2){width:58vw;height:32vw;left:14%;top:27%}.contour:nth-child(3){width:44vw;height:22vw;left:21%;top:33%}.fallback-label{position:absolute;color:#d1b89b7a;font-size:11px;letter-spacing:1px}    .f-pin{position:absolute;z-index:1;transform:translate(50%,-50%);border:1px solid #f4d8aa;border-radius:50%;width:14px;height:14px;background:#ce887b;box-shadow:0 0 0 6px #d9887530,0 0 18px #df947c}.f-pin.anomaly{background:#ddb979;box-shadow:0 0 0 6px #ddb97938,0 0 18px #f4d69a}.hud{position:absolute;z-index:2;inset:18px 18px 18px auto;display:flex;flex-direction:column;gap:10px;pointer-events:none}.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(18px);box-shadow:0 16px 50px #0004;border-radius:15px;pointer-events:auto}.toolbar{padding:8px;display:grid;gap:6px}.tool{width:38px;height:38px;border:0;background:transparent;border-radius:10px;color:#e7dcd0;font-size:17px}.tool:hover,.tool.active{background:#d8948060;color:#ffe2d1}.tool[title]:hover:after{content:attr(title);position:absolute;right:51px;padding:6px 9px;background:#171514;border:1px solid var(--line);border-radius:7px;font-size:11px;white-space:nowrap}.layers{width:255px;padding:15px 16px}.panel-title{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:12px}.eyebrow{color:var(--muted);font-size:10px}.layer{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:11px;color:#e6ddd4}.layer input{accent-color:#d59181}.dot{width:8px;height:8px;border-radius:50%;display:inline-block}.dot.rose{background:var(--rose)}.dot.gold{background:var(--gold)}.dot.blue{background:#8aaeb4}.dot.green{background:var(--green)}.map-tools{position:absolute;left:18px;top:18px;z-index:2;display:grid;gap:8px}.zoom-stack{display:grid;overflow:hidden}.zoom-stack button{border:0;background:var(--panel);width:38px;height:38px;font-size:19px}.zoom-stack button+button{border-top:1px solid var(--line)}.map-credit{position:absolute;bottom:10px;left:10px;z-index:3;color:#ddd;font-size:9px;background:#111a;padding:4px 7px;border-radius:4px}.bottom-panel{position:absolute;z-index:2;bottom:18px;left:18px;width:min(470px,calc(100% - 92px));padding:15px 17px}.bottom-head{display:flex;align-items:center;justify-content:space-between}.bottom-head h2{font-size:13px;margin:0}.coordinates{direction:ltr;color:var(--muted);font-size:10px}.timeline{display:flex;align-items:center;gap:10px;margin-top:14px}.timeline input{flex:1;accent-color:var(--rose)}.timeline span{font-size:10px;color:var(--muted);white-space:nowrap}.panel-row{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.btn.primary{background:linear-gradient(120deg,#d69483,#b87b68);border:0;color:#251816;font-weight:600}.btn.small{padding:6px 9px;font-size:10px}.side-drawer{position:absolute;z-index:4;inset:0 0 0 auto;width:min(390px,92vw);padding:20px;background:rgba(25,23,22,.96);border-left:1px solid var(--line);backdrop-filter:blur(24px);overflow:auto;transform:translateX(105%);transition:transform .25s ease}.side-drawer.open{transform:none}.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.drawer-head h2{font-size:16px;margin:0}.close{background:none;border:0;color:var(--muted);font-size:21px}.card{padding:13px;margin-bottom:10px;background:#ffffff08;border:1px solid var(--line);border-radius:12px}.card h3{font-size:13px;margin:0 0 7px}.card p{font-size:11px;color:#c4b9ae;line-height:1.8;margin:0}.tag{display:inline-block;border:1px solid #d5a35c68;color:#edc98b;border-radius:5px;padding:3px 6px;font-size:9px;letter-spacing:.3px;direction:ltr}.input{background:#11100f;border:1px solid var(--line);color:var(--text);padding:9px 10px;border-radius:8px;width:100%;margin:5px 0;font-size:12px}.field-label{font-size:10px;color:var(--muted);display:block;margin-top:11px}.notice{position:fixed;z-index:20;bottom:12px;right:50%;transform:translateX(50%);max-width:calc(100vw - 24px);width:max-content;text-align:center;background:#39241e;border:1px solid #d99578a6;color:#ffe0cb;padding:8px 15px;border-radius:9px;font-size:10px;box-shadow:0 5px 25px #0007}.modal-backdrop{position:fixed;inset:0;z-index:15;display:none;place-items:center;background:#080707c9;backdrop-filter:blur(7px);padding:18px}.modal-backdrop.open{display:grid}.modal{width:min(680px,100%);max-height:90dvh;overflow:auto;background:#1c1a19;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 25px 90px #0008}.modal h2{font-size:16px;margin:0}.modal-top{display:flex;justify-content:space-between;align-items:center}.ct-scene{height:290px;margin-top:15px;border-radius:13px;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#393331 0,#171615 68%);display:grid;place-items:center}.ct-ring{position:absolute;width:220px;height:220px;border:1px solid #e9a9a363;border-radius:50%;box-shadow:0 0 35px #dc97851c,inset 0 0 30px #d294871a;animation:spin 12s linear infinite}.ct-ring:before,.ct-ring:after{content:"";position:absolute;inset:24px;border:1px dashed #ddb97968;border-radius:50%;transform:rotateX(67deg)}.ct-ring:after{inset:53px;transform:rotateY(62deg)}.ct-object{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 37%,#e3be956b,#6d484344 44%,#1d1a1944);border:1px solid #e1b58c78;box-shadow:inset 0 0 22px #f6d39c50;display:grid;place-items:center;color:#e9c596;font-size:10px;animation:pulse 3s ease-in-out infinite}.ct-depth{position:absolute;top:15px;right:16px;font-size:10px;color:var(--gold)}.ct-scale{position:absolute;bottom:15px;left:16px;color:#aaa;font-size:9px}.range-row{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:11px}.range-row input{flex:1;accent-color:var(--rose)}.attribution{font-size:10px;color:#f3aa8a;margin-top:12px;line-height:1.7}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{box-shadow:inset 0 0 36px #f6d39c8a,0 0 24px #d99671aa}}
+    @media(max-width:720px){.app{grid-template-rows:58px 1fr;min-height:520px}.topbar{padding:0 12px}.brand h1{font-size:12px}.brand-mark{width:34px;height:34px}.status{font-size:9px;padding:6px 8px}.top-actions{gap:5px}.icon-btn{padding:7px}.hud{inset:12px 12px 12px auto}.layers{width:205px;padding:12px}.layer{font-size:10px}.map-tools{left:12px;top:12px}.bottom-panel{bottom:12px;left:12px;padding:12px;width:calc(100% - 76px)}.bottom-head h2{font-size:11px}.timeline span{font-size:9px}.panel-row .btn{font-size:9px}.notice{font-size:9px;bottom:8px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">ت</div><div><h1>خرائط تيا للمناطق الأثرية الصحراوية</h1><small>TIA MAPS · FIELD ATLAS</small></div></div>
+      <div class="top-actions"><span class="status" id="network-status">● محلي وجاهز</span><button class="icon-btn" id="locate" title="موقعي">◎</button><button class="icon-btn" id="open-notes">دفتر الميدان</button></div>
+    </header>
+    <main class="main">
+      <div class="map-wrap">
+        <div id="map" aria-label="خريطة تفاعلية"></div>
+        <div class="fallback" id="fallback"><div class="contour"></div><div class="contour"></div><div class="contour"></div><span class="fallback-label" style="top:24%;right:24%">البادية الشمالية الشرقية</span><span class="fallback-label" style="top:56%;right:65%">المفرق · تمثيل توضيحي</span><span class="fallback-label" style="top:73%;right:39%">مسارات ميدانية محفوظة محلياً</span><div id="fallback-pins"></div></div>
+        <div class="hud">
+          <div class="glass toolbar" aria-label="أدوات الخريطة">
+            <button class="tool" title="الطبقات" id="toggle-layers">▤</button><button class="tool" title="نقطة ميدانية جديدة" id="add-point">＋</button><button class="tool" title="تسجيل المسار" id="record-track">⌁</button><button class="tool" title="تصدير GPX" id="export-gpx">⇩</button><button class="tool" title="تحليل المسافة" id="measure">↗</button>
+          </div>
+          <section class="glass layers" id="layers">
+            <div class="panel-title"><span>الطبقات الميدانية</span><span class="eyebrow">إظهار / إخفاء</span></div>
+            <label class="layer"><input type="checkbox" checked data-layer="sites"><span class="dot rose"></span>معالم التدريب (اصطناعية)</label>
+            <label class="layer"><input type="checkbox" checked data-layer="anomaly"><span class="dot gold"></span>شذوذ حراري · محاكاة</label>
+            <label class="layer"><input type="checkbox" checked data-layer="routes"><span class="dot blue"></span>مساراتك المحفوظة</label>
+            <label class="layer"><input type="checkbox" data-layer="corona"><span class="dot green"></span>CORONA CAST · معاينة تجريبية</label>
+            <label class="layer"><input type="checkbox" data-layer="geology"><span class="dot rose"></span>جيولوجيا · بيانات نموذجية</label>
+            <div class="panel-row"><button class="btn small" id="terrain">تضاريس 3D</button><button class="btn small" id="north">اتجاه الشمال</button><button class="btn small" id="compass">بوصلة</button></div>
+          </section>
+        </div>
+        <div class="map-tools"><div class="glass zoom-stack"><button id="zoom-in">＋</button><button id="zoom-out">−</button></div><button class="glass tool" id="tilt" title="إمالة الكاميرا">◧</button></div>
+        <div class="glass bottom-panel">
+          <div class="bottom-head"><h2>الزمن والمرئيات</h2><span class="coordinates" id="coords">32.2500° N · 37.2500° E</span></div>
+          <div class="timeline"><span>CORONA · 1969</span><input id="time-slider" type="range" min="0" max="100" value="50"><span id="time-label">مقارنة</span></div>
+          <div class="panel-row"><button class="btn small" id="corona-before">قبل</button><button class="btn small" id="corona-after">بعد</button><button class="btn small" id="profile">مقطع ارتفاع · توضيحي</button><button class="btn small" id="geology-open">بطاقة جيولوجية</button></div>
+        </div>
+        <div class="map-credit">خلفية الخريطة: OpenFreeMap · تظهر عند الاتصال فقط</div>
+      </div>
+      <aside class="side-drawer" id="drawer" aria-label="دفتر الميدان">
+        <div class="drawer-head"><div><h2>دفتر الميدان</h2><span class="eyebrow">تخزين محلي على هذا الجهاز</span></div><button class="close" id="close-drawer">×</button></div>
+        <div class="card"><h3>نقطة ميدانية جديدة</h3><p>تُحفظ في المتصفح أولاً، ولا تُرفع إلى خادم. لا تُدخل إحداثيات مواقع حساسة أو معلومات غير مصرح بمشاركتها.</p><label class="field-label">اسم الملاحظة</label><input class="input" id="note-name" placeholder="مثال: نقطة معاينة — رقم الفريق"><label class="field-label">ملاحظات ميدانية</label><textarea class="input" id="note-text" rows="3" placeholder="سجّل المشاهدة ومصدرها ودرجة عدم اليقين"></textarea><label class="field-label">صور ميدانية (تُعاد معالجتها لإزالة EXIF وتبقى محلية)</label><input class="input" id="photo-input" type="file" accept="image/*" multiple><span class="eyebrow" id="photo-count">لا توجد صور مختارة</span><div class="panel-row"><button class="btn primary" id="save-note">حفظ محلي</button><button class="btn" id="export-json">تصدير GeoJSON</button></div></div>
+        <div class="card"><h3>تنسيق الإحداثيات</h3><label class="field-label">DD (خط العرض، خط الطول)</label><input class="input" id="coord-input" value="32.2500, 37.2500"><div class="panel-row"><button class="btn small" id="convert-coords">تحويل</button></div><p id="coord-output">DMM · DMS · UTM · MGRS — التحويل يحتاج مكتبة إحداثيات معتمدة عند الاتصال.</p></div>
+        <div class="card"><h3>أدوات البر</h3><p id="field-status">الارتفاع والمسافة والسرعة والبوصلة تعتمد على حساسات الجهاز أو مصدر ارتفاع مرخص. القيم الافتراضية غير معروضة كقراءات.</p><div class="panel-row"><button class="btn small" id="qibla">اتجاه القبلة</button><button class="btn small" id="share-track">مشاركة GPX</button><button class="btn small" id="import-file">استيراد GPX/GeoJSON</button><input type="file" id="file-input" accept=".gpx,.geojson,.json" hidden></div></div>
+        <div class="card"><p>المالك الفكري للاسم والمحتوى الأصلي: مطلق ثليج مطلق العون / مطلق العون السردية.</p></div>
+        <div id="notes-list"></div>
+      </aside>
+    </main>
+  </div>
+  <div class="notice">تنبيه دائم: بيانات الطبقات التجريبية وCT موسومة MOCK_DEMO / SYNTHETIC؛ ليست قراءة أثرية أو جيولوجية أو حرارية حقيقية.</div>
+  <div class="modal-backdrop" id="ct-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-top"><div><h2>الماسح الطبقي ثلاثي الأبعاد · CT</h2><span class="eyebrow">نقطة تدريب افتراضية · لا تمثل كشفاً تحت سطحياً</span></div><button class="close" id="close-ct">×</button></div>
+      <div class="ct-scene"><div class="ct-ring"></div><div class="ct-object">مقطع محاكاة</div><span class="ct-depth" id="depth-label">عمق 0 م</span><span class="ct-scale">مقياس مرئي توضيحي فقط</span></div>
+      <div class="range-row"><span>سطح</span><input id="depth" type="range" min="0" max="12" value="0" step=".5"><span>12 م</span></div>
+      <div class="panel-row"><button class="btn small active ct-mode" data-mode="CT Thermal">CT Thermal</button><button class="btn small ct-mode" data-mode="X-Ray">X-Ray</button><button class="btn small ct-mode" data-mode="Contour">Contour</button></div>
+      <p class="attribution">SYNTHETIC / MOCK_DEMO — الشكل والعمق والحرارة رسوم محاكاة بحتة، ولا تستند إلى مستشعر أو مسح حراري أو قياس أثري. لا تستخدمها للاستدلال أو اتخاذ قرار ميداني.</p>
+    </div>
+  </div>
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+  <script>
+  (() => {
+    "use strict";
+    const DEMO = [
+      {id:"MOCK-01",name:"نقطة تدريب — البادية الشمالية الشرقية",coordinates:[37.25,32.25],source_type:"MOCK_DEMO",is_mock:true},
+      {id:"MOCK-02",name:"نقطة تدريب — مسار افتراضي",coordinates:[37.43,32.39],source_type:"MOCK_DEMO",is_mock:true},
+      {id:"MOCK-03",name:"نقطة تدريب — عينة محاكاة",coordinates:[37.03,32.12],source_type:"MOCK_DEMO",is_mock:true}
+    ];
+    const STORE="tia-maps-local-v1";
+    const state={map:null,points:[],tracks:[],recording:false,watchId:null,marker:null,styleLoaded:false,pendingPhotos:[],fallbackZoom:7.6};
+    const $=id=>document.getElementById(id);
+    const setStatus=()=>{$("network-status").textContent=navigator.onLine?"● محلي وجاهز":"● دون اتصال — بياناتك محلية";$("network-status").classList.toggle("offline",!navigator.onLine)};
+    const read=()=>{const raw=localStorage.getItem(STORE);if(!raw)return{points:[],tracks:[]};try{return JSON.parse(raw)}catch(error){console.error("Unable to parse local TIA Maps data:",error);alert("تعذر قراءة البيانات المحلية المحفوظة؛ راجع تخزين المتصفح قبل المتابعة.");return{points:[],tracks:[]}}};
+    const persist=()=>localStorage.setItem(STORE,JSON.stringify({points:state.points,tracks:state.tracks}));
+    const allPoints=()=>[...DEMO,...state.points];
+    const fc=features=>({type:"FeatureCollection",features});
+    const demoFeatures=()=>DEMO.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:p.coordinates},properties:{id:p.id,name:p.name,source_type:p.source_type,is_mock:true,kind:"site"}}));
+    const updateSource=()=>{
+      if(state.map&&state.styleLoaded){
+        const source=state.map.getSource("field-points");
+        if(source)source.setData(fc([...demoFeatures(),...state.points.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{id:p.id,name:p.name,source_type:p.source_type,is_mock:p.is_mock,kind:"site"}}))]));
+        const tracks=state.tracks.flatMap(t=>t.coordinates.length>1?[{type:"Feature",geometry:{type:"LineString",coordinates:t.coordinates},properties:{name:t.name,kind:"route"}}]:[]);
+        const route=state.map.getSource("field-routes");if(route)route.setData(fc(tracks));
+        const corona=state.map.getSource("corona-source");if(corona)corona.setData(fc([{type:"Feature",geometry:{type:"Polygon",coordinates:[[[37.1,32.13],[37.36,32.13],[37.36,32.34],[37.1,32.34],[37.1,32.13]]]},properties:{source_type:"MOCK_DEMO"}}]));
+      }
+      renderFallback();renderNotes();
+    };
+    const renderFallback=()=>{const host=$("fallback-pins");host.innerHTML="";allPoints().forEach((p,i)=>{const el=document.createElement("button");el.className="f-pin";el.title=p.is_mock?`${p.name} · MOCK_DEMO`:`${p.name} · FIELD_NOTE · LOCAL`;el.style.right=`${24+(i*19)%58}%`;el.style.top=`${28+(i*17)%48}%`;el.onclick=()=>p.is_mock?alert("MOCK_DEMO · نقطة تدريب غير حرارية ولا تمثل موقعاً حقيقياً."):openDrawer();host.append(el)});[0,1].forEach((_,i)=>{const el=document.createElement("button");el.className="f-pin anomaly";el.title=`شذوذ تدريبي · SYNTHETIC · ${state.fallbackZoom.toFixed(1)}`;el.style.right=`${24+i*25}%`;el.style.top=`${45+i*16}%`;el.onclick=()=>state.fallbackZoom>=14?openCT():alert("شذوذ تدريبي اصطناعي؛ قرّب إلى 14 لفتح عارض CT الوهمي.");host.append(el)});host.style.transform=`scale(${Math.min(1.5,1+(state.fallbackZoom-7.6)*.035)})`};
+    const initMap=()=>{
+      if(!window.maplibregl)return;
+      try{
+        state.map=new maplibregl.Map({container:"map",style:"https://tiles.openfreemap.org/styles/liberty",center:[37.25,32.25],zoom:7.6,pitch:0,bearing:0,attributionControl:false});
+        state.map.addControl(new maplibregl.AttributionControl({compact:true}),"bottom-left");
+        state.map.on("load",()=>{
+          state.styleLoaded=true;document.body.classList.add("maplibre-ready");
+          state.map.addSource("field-points",{type:"geojson",data:fc(demoFeatures())});
+          state.map.addLayer({id:"field-points",type:"circle",source:"field-points",paint:{"circle-radius":7,"circle-color":"#e9a9a3","circle-stroke-width":2,"circle-stroke-color":"#f6e8cf"}});
+          state.map.addLayer({id:"field-labels",type:"symbol",source:"field-points",layout:{"text-field":["get","name"],"text-size":10,"text-offset":[0,1.4],"text-anchor":"top"},paint:{"text-color":"#fff0de","text-halo-color":"#231d19","text-halo-width":1.3}});
+          state.map.addSource("geology-demo",{type:"geojson",data:fc([{type:"Feature",geometry:{type:"Point",coordinates:[37.43,32.39]},properties:{name:"مرجع جيولوجي تدريبي",source_type:"MOCK_DEMO",is_mock:true}}])});
+          state.map.addLayer({id:"geology-demo-points",type:"circle",source:"geology-demo",paint:{"circle-radius":7,"circle-color":"#a2b89b","circle-stroke-width":2,"circle-stroke-color":"#f0ecd6"}});
+          state.map.addSource("field-routes",{type:"geojson",data:fc([])});
+          state.map.addLayer({id:"field-routes",type:"line",source:"field-routes",paint:{"line-color":"#91b2c0","line-width":3,"line-dasharray":[2,1]}});
+          state.map.addSource("thermal-anomalies",{type:"geojson",data:fc([
+            {type:"Feature",geometry:{type:"Point",coordinates:[37.25,32.25]},properties:{id:"TIA-THERM-2026-0001",source_type:"MOCK_DEMO",is_mock:true}},
+            {type:"Feature",geometry:{type:"Point",coordinates:[37.43,32.39]},properties:{id:"TIA-THERM-2026-0002",source_type:"MOCK_DEMO",is_mock:true}}
+          ])});
+          state.map.addLayer({id:"thermal-anomalies",type:"circle",source:"thermal-anomalies",paint:{"circle-radius":9,"circle-color":"#e4b769","circle-opacity":.82,"circle-stroke-width":2,"circle-stroke-color":"#fff0bd"}});
+          state.map.addSource("corona-source",{type:"geojson",data:fc([])});
+          state.map.addLayer({id:"corona-fill",type:"fill",source:"corona-source",paint:{"fill-color":"#d6b182","fill-opacity":.18}});
+          state.map.addLayer({id:"corona-outline",type:"line",source:"corona-source",paint:{"line-color":"#e3c18d","line-width":2,"line-dasharray":[3,2]}});
+          state.map.setLayoutProperty("corona-fill","visibility","none");
+          state.map.setLayoutProperty("corona-outline","visibility","none");
+          state.map.setLayoutProperty("geology-demo-points","visibility","none");
+          state.map.on("click",e=>{
+            $("coords").textContent=`${e.lngLat.lat.toFixed(5)}° N · ${e.lngLat.lng.toFixed(5)}° E`;
+            if(state.recording)addTrackPoint([e.lngLat.lng,e.lngLat.lat]);
+          });
+          state.map.on("click","field-points",e=>new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${escapeHtml(e.features[0].properties.name)}</b><br><span style="color:#e9a9a3">MOCK_DEMO · SYNTHETIC</span>`).addTo(state.map));
+          state.map.on("click","thermal-anomalies",e=>{if(state.map.getZoom()>=14)openCT();else new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>شذوذ حراري تدريبي</b><br><span style="color:#e9a9a3">SYNTHETIC · MOCK_DEMO · ${e.features[0].properties.id}</span><br>قرّب إلى 14 لفتح عارض CT التجريبي`).addTo(state.map)});
+          state.map.on("click","geology-demo-points",()=>showGeology());
+          state.map.on("mousemove",e=>$("coords").textContent=`${e.lngLat.lat.toFixed(5)}° N · ${e.lngLat.lng.toFixed(5)}° E`);
+          updateSource();
+        });
+        state.map.on("error",event=>{console.error("MapLibre map error:",event.error||event);if(!state.styleLoaded)document.body.classList.remove("maplibre-ready")});
+      }catch(error){console.error("MapLibre initialization failed:",error);document.body.classList.remove("maplibre-ready")}
+    };
+    const renderNotes=()=>{const host=$("notes-list");host.innerHTML="";[...state.points].reverse().forEach(p=>{const c=document.createElement("div");c.className="card";const title=document.createElement("h3");title.textContent=p.name;const desc=document.createElement("p");desc.textContent=`${p.lat.toFixed(5)}, ${p.lng.toFixed(5)} · محفوظ محلياً`;const tag=document.createElement("span");tag.className="tag";tag.textContent="FIELD_NOTE · LOCAL";c.append(title,desc,tag);host.append(c)})};
+    const openDrawer=()=>{$("drawer").classList.add("open")};const closeDrawer=()=>$("drawer").classList.remove("open");
+    const openCT=()=>{ $("ct-modal").classList.add("open");$("depth-label").textContent=`عمق ${$("depth").value} م` };
+    const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const escapeXml=s=>String(s).replace(/[<>&'"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;","'":"&apos;",'"':"&quot;"}[c]));
+    const download=(name,type,body)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([body],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+    const savePoint=(name,coordinates,text="",photos=[])=>{
+      if(!Array.isArray(coordinates)||coordinates.length<2||!Number.isFinite(coordinates[0])||!Number.isFinite(coordinates[1])||Math.abs(coordinates[0])>180||Math.abs(coordinates[1])>90)throw new Error("Invalid point coordinates");
+      const p={id:`FIELD-${Date.now()}`,name:name||"ملاحظة ميدانية",lat:coordinates[1],lng:coordinates[0],notes:text,photos,created_at:new Date().toISOString(),source_type:"FIELD_NOTE",is_mock:false,visibility:"local_only"};
+      state.points.push(p);persist();updateSource();return p;
+    };
+    const addTrackPoint=coords=>{if(!state.tracks.length)state.tracks.push({id:`TRACK-${Date.now()}`,name:`مسار ${new Date().toLocaleDateString("ar")}`,coordinates:[],started_at:new Date().toISOString(),source_type:"FIELD_TRACK",is_mock:false});state.tracks.at(-1).coordinates.push(coords);persist();updateSource()};
+    const trackXml=()=>`<?xml version="1.0" encoding="UTF-8"?><gpx version="1.1" creator="TIA MAPS" xmlns="http://www.topografix.com/GPX/1/1">${state.tracks.map(t=>`<trk><name>${escapeXml(t.name)}</name><trkseg>${t.coordinates.map(c=>`<trkpt lat="${c[1]}" lon="${c[0]}"></trkpt>`).join("")}</trkseg></trk>`).join("")}</gpx>`;
+    $("open-notes").onclick=openDrawer;$("close-drawer").onclick=closeDrawer;
+    $("toggle-layers").onclick=()=>$("layers").hidden=!$("layers").hidden;
+    $("add-point").onclick=()=>{openDrawer();$("note-name").focus()};
+    $("save-note").onclick=()=>{const name=$("note-name").value.trim();if(!name){$("note-name").focus();return}const center=state.map?state.map.getCenter():{lng:37.25,lat:32.25};savePoint(name,[center.lng,center.lat],$("note-text").value.trim(),state.pendingPhotos);state.pendingPhotos=[];$("photo-input").value="";$("photo-count").textContent="لا توجد صور مختارة";$("note-name").value="";$("note-text").value="";$("field-status").textContent="حُفظت الملاحظة والصور المعالجة على هذا الجهاز فقط. لم تُرفع إلى الخادم.";};
+    $("record-track").onclick=async()=>{state.recording=!state.recording;$("record-track").classList.toggle("active",state.recording);if(state.recording){if(!navigator.geolocation){state.recording=false;alert("تحديد الموقع غير مدعوم؛ يمكن إضافة نقاط المسار بالنقر على الخريطة.");return}try{state.watchId=navigator.geolocation.watchPosition(pos=>addTrackPoint([pos.coords.longitude,pos.coords.latitude]),()=>{state.recording=false;$("record-track").classList.remove("active");alert("تعذر الحصول على الموقع. لا توجد قراءة GPS.");},{enableHighAccuracy:true,maximumAge:3000,timeout:12000})}catch{state.recording=false}}else if(state.watchId!==null){navigator.geolocation.clearWatch(state.watchId);state.watchId=null} };
+    $("export-gpx").onclick=()=>download("tia-field-track.gpx","application/gpx+xml",trackXml());
+    $("share-track").onclick=async()=>{const file=new File([trackXml()],"tia-field-track.gpx",{type:"application/gpx+xml"});if(navigator.share&&navigator.canShare?.({files:[file]}))await navigator.share({files:[file],title:"مسار TIA MAPS"});else download(file.name,file.type,trackXml())};
+    $("export-json").onclick=()=>download("tia-field-notes.geojson","application/geo+json",JSON.stringify(fc(state.points.map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lng,p.lat]},properties:{...p}}))),null,2));
+    $("measure").onclick=()=>{if(!state.map){alert("قياس المسافة المباشر يحتاج خريطة متصلة أو إحداثيات مدخلة.");return}const c=state.map.getCenter();alert(`المركز الحالي: ${c.lat.toFixed(5)}, ${c.lng.toFixed(5)}\\nحرك الخريطة أو استخدم دفتر الميدان لتسجيل نقطة ثانية. لا يوجد مقياس مسافة ميداني مسجل.`)};
+    $("zoom-in").onclick=()=>{if(state.map)state.map.zoomIn();else{state.fallbackZoom=Math.min(18,state.fallbackZoom+1);renderFallback()}};$("zoom-out").onclick=()=>{if(state.map)state.map.zoomOut();else{state.fallbackZoom=Math.max(1,state.fallbackZoom-1);renderFallback()}};
+    $("tilt").onclick=()=>state.map?.easeTo({pitch:state.map.getPitch()>20?0:55,duration:700});
+    $("terrain").onclick=()=>{if(!state.map){alert("عرض التضاريس يحتاج اتصالاً بمصدر DEM مرخص؛ الخريطة غير متاحة دون اتصال.");return}state.map.easeTo({pitch:state.map.getPitch()>20?0:55,duration:700});alert("تم إمالة الكاميرا. لا يتوفر DEM أو تضاريس حقيقية في هذه النسخة.")};
+    $("north").onclick=()=>state.map?.easeTo({bearing:0,duration:500});
+    $("compass").onclick=()=>alert("البوصلة الرقمية غير متاحة في هذه المعاينة؛ لا توجد قراءة مستشعر.");
+    $("locate").onclick=()=>{if(!navigator.geolocation){alert("تحديد الموقع غير مدعوم.");return}navigator.geolocation.getCurrentPosition(p=>{const c=[p.coords.longitude,p.coords.latitude];state.map?.flyTo({center:c,zoom:13});$("coords").textContent=`${c[1].toFixed(5)}° N · ${c[0].toFixed(5)}° E`},()=>alert("تعذر تحديد الموقع. تحقق من إذن GPS."),{enableHighAccuracy:true,timeout:10000})};
+    document.querySelectorAll("[data-layer]").forEach(input=>input.onchange=()=>{const id=input.dataset.layer;if(!state.map)return;const visible=input.checked?"visible":"none";if(id==="sites"){["field-points","field-labels"].forEach(l=>state.map.getLayer(l)&&state.map.setLayoutProperty(l,"visibility",visible))}if(id==="routes"&&state.map.getLayer("field-routes"))state.map.setLayoutProperty("field-routes","visibility",visible);if(id==="anomaly"&&state.map.getLayer("thermal-anomalies"))state.map.setLayoutProperty("thermal-anomalies","visibility",visible);if(id==="corona")["corona-fill","corona-outline"].forEach(l=>state.map.getLayer(l)&&state.map.setLayoutProperty(l,"visibility",visible));if(id==="geology"&&state.map.getLayer("geology-demo-points"))state.map.setLayoutProperty("geology-demo-points","visibility",visible)});
+    $("time-slider").oninput=e=>{$("time-label").textContent=`${1960+Math.round(e.target.value/100*12)} · عتامة ${e.target.value}%`;if(state.map?.getLayer("corona-fill"))state.map.setPaintProperty("corona-fill","fill-opacity",Number(e.target.value)/100*.3)};
+    $("corona-before").onclick=()=>{document.querySelector('[data-layer="corona"]').checked=true;document.querySelector('[data-layer="corona"]').dispatchEvent(new Event("change"));$("time-slider").value=25;$("time-slider").dispatchEvent(new Event("input"))};
+    $("corona-after").onclick=()=>{$("time-slider").value=75;$("time-slider").dispatchEvent(new Event("input"))};
+    $("profile").onclick=()=>alert("مقطع الارتفاع والحجوم والتحليل الجيومكاني يتطلب DEM/مسحاً مرخصاً؛ لا تُعرض هنا نتائج اصطناعية على أنها قياس.");
+    const showGeology=()=>{const panel=document.createElement("div");panel.className="modal-backdrop open";panel.innerHTML='<section class="modal"><div class="modal-top"><h2>بطاقة جيولوجية — نموذج توضيحي</h2><button class="close">×</button></div><span class="tag">MOCK_DEMO · SYNTHETIC</span><p class="attribution">لا تتضمن هذه النسخة بيانات جيولوجية موثقة لجبل بعينه أو تقييم جدوى اقتصادية. أضف خريطة جيولوجية مرخصة ومراجعها قبل الاستخدام الميداني.</p><p class="eyebrow">المكونات الصخرية والمعادن والملاحظات الميدانية: غير متاحة في بيانات التحقق الحالية.</p></section>';panel.querySelector("button").onclick=()=>panel.remove();panel.onclick=e=>{if(e.target===panel)panel.remove()};document.body.append(panel)};
+    $("geology-open").onclick=showGeology;
+    $("qibla").onclick=()=>{const lat=21.4225*Math.PI/180,lon=39.8262*Math.PI/180;const here=state.map?.getCenter()||{lat:32.25,lng:37.25};const p=here.lat*Math.PI/180,l=(here.lng*Math.PI/180)-lon;const b=Math.atan2(Math.sin(l),Math.cos(p)*Math.tan(lat)-Math.sin(p)*Math.cos(l));$("field-status").textContent=`اتجاه القبلة الحسابي من المركز: ${((b*180/Math.PI+360)%360).toFixed(1)}° من الشمال. تحقق ببوصلة معايرة.`};
+    $("convert-coords").onclick=()=>{const [lat,lng]= $("coord-input").value.split(",").map(Number);if(!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180){$("coord-output").textContent="أدخل DD صالحاً: خط العرض، خط الطول.";return}const dmm=(v,pos,neg)=>{const a=Math.abs(v),d=Math.floor(a),m=(a-d)*60;return `${d}° ${m.toFixed(4)}′ ${v<0?neg:pos}`};const dms=(v,pos,neg)=>{const a=Math.abs(v),d=Math.floor(a),m=Math.floor((a-d)*60),s=((a-d)*60-m)*60;return `${d}° ${m}′ ${s.toFixed(2)}″ ${v<0?neg:pos}`};$("coord-output").textContent=`DMM ${dmm(lat,"N","S")} · ${dmm(lng,"E","W")}\\nDMS ${dms(lat,"N","S")} · ${dms(lng,"E","W")}\\nUTM / MGRS: يتطلبان محولاً جيوديسياً موثقاً — غير متاح دون مكتبة. DD ${lat}, ${lng}`};
+    $("import-file").onclick=()=>$("file-input").click();
+    $("photo-input").onchange=async e=>{state.pendingPhotos=[];for(const file of [...e.target.files].slice(0,4)){if(!file.type.startsWith("image/"))continue;try{const bitmap=await createImageBitmap(file);const scale=Math.min(1,1280/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement("canvas");canvas.width=Math.round(bitmap.width*scale);canvas.height=Math.round(bitmap.height*scale);canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();state.pendingPhotos.push(canvas.toDataURL("image/jpeg",.68))}catch{alert(`تعذرت معالجة الصورة ${file.name}؛ لم تُحفظ.`)}}$("photo-count").textContent=`${state.pendingPhotos.length} صورة معالجة · EXIF منزوع`;};
+    $("file-input").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const raw=await f.text();if(f.name.endsWith(".json")||f.name.endsWith(".geojson")){const data=JSON.parse(raw);const features=data.type==="FeatureCollection"?data.features:[];features.filter(x=>x.geometry?.type==="Point").forEach(x=>savePoint(x.properties?.name||"نقطة مستوردة",x.geometry.coordinates,"مستوردة محلياً"))}else if(f.name.endsWith(".gpx")){const xml=new DOMParser().parseFromString(raw,"application/xml");[...xml.querySelectorAll("trkpt,wpt")].forEach(n=>savePoint("نقطة GPX مستوردة",[Number(n.getAttribute("lon")),Number(n.getAttribute("lat"))]))}else alert("استيراد KML غير متاح في هذه النسخة.")}catch{alert("تعذر قراءة الملف. تحقق من صيغة GPX أو GeoJSON.")}e.target.value=""};
+    $("depth").oninput=e=>$("depth-label").textContent=`عمق ${e.target.value} م`;
+    document.querySelectorAll(".ct-mode").forEach(b=>b.onclick=()=>{document.querySelectorAll(".ct-mode").forEach(x=>x.classList.remove("active"));b.classList.add("active");$("depth-label").textContent=`${b.dataset.mode} · ${$("depth").value} م`});
+    $("close-ct").onclick=()=>$("ct-modal").classList.remove("open");$("ct-modal").onclick=e=>{if(e.target===$("ct-modal"))$("ct-modal").classList.remove("open")};
+    $("add-point").addEventListener("dblclick",()=>{const c=state.map?.getCenter()||{lng:37.25,lat:32.25};savePoint("نقطة ميدانية جديدة",[c.lng,c.lat])});
+    $("fallback").addEventListener("dblclick",e=>{if(e.target.classList.contains("f-pin"))return;savePoint("نقطة ميدانية جديدة",[37.25,32.25])});
+    window.addEventListener("online",setStatus);window.addEventListener("offline",setStatus);setStatus();
+    Object.assign(state,read());renderFallback();renderNotes();initMap();
+    if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(error=>{console.error("Service Worker registration failed:",error);$("network-status").textContent="● التخزين دون اتصال غير متاح"});
+  })();
+  </script>
+</body>
+</html>

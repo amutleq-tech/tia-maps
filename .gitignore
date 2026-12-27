@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.dart_tool/
+.flutter-plugins*
+build/
+coverage/

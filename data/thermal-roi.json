@@ -1,0 +1,24 @@
+{
+  "dataset_id": "TIA-THERM-2026-0001",
+  "roi_name": "Synthetic Jordan training region",
+  "source_type": "MOCK_DEMO",
+  "is_mock": true,
+  "synthetic": true,
+  "status": "not_connected_to_earth_engine",
+  "warning": "هذا ROI وإشارات الشذوذ افتراضية. لا توجد هنا بيانات Google Earth Engine أو Landsat/ASTER/VIIRS/ECOSTRESS، ولا تمثل قراءة حرارية أو أثراً مدفوناً.",
+  "sensor_fusion_mode": "none",
+  "uncertainty_bounds": {
+    "horizontal_m": 25000,
+    "depth_m": 12
+  },
+  "features": [
+    {
+      "id": "TIA-THERM-2026-0001",
+      "anomalyC": null,
+      "anomalyZ": null,
+      "depth_slices_m": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      "source_type": "MOCK_DEMO",
+      "is_mock": true
+    }
+  ]
+}

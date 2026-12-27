@@ -1,0 +1,22 @@
+{
+  "dataset_id": "TIA-CORONA-DEMO-001",
+  "title": "CORONA CAST footprint preview",
+  "source_type": "MOCK_DEMO",
+  "is_mock": true,
+  "synthetic": true,
+  "status": "illustrative_only",
+  "warning": "هذا المضلع الاصطناعي ليس بصمة مشهد CORONA حقيقية ولا يثبت تاريخاً أو تغيراً مكانياً. استبدله ببيانات مرخصة مع رقم المشهد وتاريخه ومصدره.",
+  "footprints": [
+    {
+      "id": "MOCK-FOOTPRINT-1969-01",
+      "date": "1969-01-01",
+      "label_ar": "بصمة تدريب افتراضية — 1969",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[37.1,32.13],[37.36,32.13],[37.36,32.34],[37.1,32.34],[37.1,32.13]]]
+      },
+      "cloud_cover_percent": null,
+      "is_mock": true
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/amutleq-tech/tia-maps/blob/main/data/sample-record.schema.json",
+  "title": "TIA Maps field record",
+  "type": "object",
+  "required": [
+    "id",
+    "name_ar",
+    "source_type",
+    "is_mock",
+    "geometry",
+    "uncertainty_bounds",
+    "sensor_fusion_mode",
+    "raw_sha256",
+    "record_sha256"
+  ],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "name_ar": {"type": "string", "minLength": 1, "maxLength": 240},
+    "description": {"type": "string", "maxLength": 10000},
+    "created_at": {"type": "string", "format": "date-time"},
+    "source_type": {"type": "string", "enum": ["FIELD_NOTE", "AUTHORIZED_SOURCE", "MOCK_DEMO"]},
+    "is_mock": {"type": "boolean"},
+    "geometry": {
+      "type": ["object", "null"],
+      "description": "Coordinates must be omitted or generalized for restricted records.",
+      "properties": {
+        "type": {"const": "Point"},
+        "coordinates": {
+          "type": "array",
+          "prefixItems": [
+            {"type": "number", "minimum": -180, "maximum": 180},
+            {"type": "number", "minimum": -90, "maximum": 90}
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "required": ["type", "coordinates"],
+      "additionalProperties": false
+    },
+    "uncertainty_bounds": {
+      "type": "object",
+      "properties": {
+        "horizontal_m": {"type": ["number", "null"], "minimum": 0},
+        "vertical_m": {"type": ["number", "null"], "minimum": 0},
+        "depth_m": {"type": ["number", "null"], "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "sensor_fusion_mode": {
+      "type": "string",
+      "enum": ["none", "single_sensor", "multi_sensor", "human_reviewed"]
+    },
+    "exif_policy": {
+      "type": "string",
+      "enum": ["stripped", "encrypted_restricted", "not_collected"]
+    },
+    "raw_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "record_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "visibility": {"type": "string", "enum": ["public", "generalized", "restricted"]}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"is_mock": {"const": true}}, "required": ["is_mock"]},
+      "then": {"properties": {"source_type": {"const": "MOCK_DEMO"}}}
+    },
+    {
+      "if": {"properties": {"source_type": {"const": "MOCK_DEMO"}}, "required": ["source_type"]},
+      "then": {"properties": {"is_mock": {"const": true}}}
+    }
+  ],
+  "additionalProperties": false
+}

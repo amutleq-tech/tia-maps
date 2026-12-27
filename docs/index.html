@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b35">
+  <meta name="description" content="تيا مابس — مشروع مفتوح لاستكشاف وتوثيق المواقع الأثرية والنقوش الأردنية.">
+  <title>تيا مابس | خرائط التراث الأردني</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18332e;
+      --muted: #5c706a;
+      --green: #123b35;
+      --green-light: #1e5b4e;
+      --sand: #f6f2e9;
+      --paper: #fffefa;
+      --line: #e4e5da;
+      --gold: #c99449;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; }
+    .brand-mark {
+      width: 42px; height: 42px; display: grid; place-items: center;
+      border-radius: 14px; background: var(--green); color: white; font-size: 21px;
+    }
+    .nav a:last-child { color: var(--green-light); font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .hero {
+      position: relative; overflow: hidden; padding: 92px 0 88px;
+      background: radial-gradient(ellipse at 10% 10%, #e9d9b8 0, transparent 37%), var(--sand);
+    }
+    .hero::after {
+      content: "تيا"; position: absolute; left: 6%; bottom: -125px;
+      color: rgb(18 59 53 / 5%); font-size: clamp(220px, 34vw, 420px);
+      font-weight: 900; line-height: 1; pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 720px; }
+    .eyebrow { color: var(--green-light); font-size: 14px; font-weight: 800; letter-spacing: .02em; }
+    h1 { max-width: 700px; margin: 12px 0 18px; font-size: clamp(38px, 6vw, 66px); line-height: 1.2; }
+    .hero p { max-width: 630px; margin: 0; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center;
+      padding: 9px 20px; border: 1px solid var(--green); border-radius: 9px;
+      background: var(--green); color: white; font-weight: 750; text-decoration: none;
+    }
+    .button.secondary { background: transparent; color: var(--green); }
+    main section { padding-block: 72px; }
+    .section-heading { max-width: 650px; margin-bottom: 28px; }
+    h2 { margin: 0 0 8px; font-size: clamp(26px, 4vw, 36px); line-height: 1.3; }
+    .section-heading p, .card p { margin: 0; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: white; }
+    .card-icon {
+      width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 14px;
+      border-radius: 12px; background: #edf3ed; color: var(--green-light); font-size: 20px;
+    }
+    h3 { margin: 0 0 7px; font-size: 19px; }
+    .api { background: var(--sand); }
+    .api-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 36px; }
+    .api-copy p { color: var(--muted); }
+    pre {
+      overflow-x: auto; margin: 0; padding: 22px; border-radius: 13px;
+      background: #102b27; color: #eaf3e9; direction: ltr; text-align: left;
+      font: 14px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .notice { margin-top: 18px; padding: 14px 17px; border-right: 3px solid var(--gold); background: #fffaf0; color: #59482c; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 760px) {
+      .hero { padding-block: 68px; }
+      .cards { grid-template-columns: 1fr; }
+      .api-layout { grid-template-columns: 1fr; gap: 20px; }
+      main section { padding-block: 54px; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#الرئيسية" aria-label="تيا مابس، الصفحة الرئيسية">
+        <span class="brand-mark" aria-hidden="true">ت</span>
+        <span>تيا مابس</span>
+      </a>
+      <a href="#واجهة-البرمجة">واجهة البرمجة</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="الرئيسية">
+      <div class="hero-content wrap">
+        <span class="eyebrow">التراث الأردني، أقرب للجميع</span>
+        <h1>اكتشف حكايات المكان</h1>
+        <p>تيا مابس مشروع تقني لاستكشاف وتوثيق المواقع الأثرية والنقوش الأردنية، مع مراعاة حماية المواقع الحساسة واحترام مصادر البيانات.</p>
+        <div class="actions">
+          <a class="button" href="#عن-المشروع">تعرّف على المشروع</a>
+          <a class="button secondary" href="https://github.com/amutleq-tech/tia-maps">استعرض الشيفرة</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="عن-المشروع">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">عن المشروع</span>
+          <h2>تقنية تخدم المعرفة</h2>
+          <p>نبني أساساً مفتوحاً لتوثيق التراث ومشاركته بصورة مسؤولة. هذه الصفحة تعريفية، والخدمات والبيانات الميدانية ما زالت قيد التطوير.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">⌖</span>
+            <h3>استكشاف المواقع</h3>
+            <p>واجهة برمجية أولية للبحث عن مواقع قريبة، جاهزة للربط بمصدر بيانات موثوق ومصرّح به.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">◇</span>
+            <h3>توثيق مسؤول</h3>
+            <p>حماية إحداثيات المواقع الأثرية الحساسة أولوية؛ لا تُنشر بيانات ميدانية دون مراجعة وصلاحية مناسبة.</p>
+          </article>
+          <article class="card">
+            <span class="card-icon" aria-hidden="true">↻</span>
+            <h3>تطوير مفتوح</h3>
+            <p>المشروع في مرحلة النموذج الأولي. نطوّر واجهة وخلفية قابلة للتوسع مع توضيح ما هو جاهز وما يزال مخططاً.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="api" id="واجهة-البرمجة">
+      <div class="api-layout wrap">
+        <div class="api-copy">
+          <span class="eyebrow">للمطورين</span>
+          <h2>ابدأ مع واجهة الـAPI</h2>
+          <p>تعمل خدمة FastAPI محلياً بعد تثبيت المتطلبات. مسار المواقع القريبة تجريبي حالياً ويعيد قائمة فارغة إلى أن يُربط بمصدر بيانات معتمد.</p>
+          <div class="notice">GitHub Pages يستضيف هذه الصفحة الثابتة فقط، ولا يشغّل خدمة FastAPI أو قاعدة البيانات.</div>
+        </div>
+        <pre><code># تشغيل الخدمة من مجلد المشروع
+pip install -r requirements.txt
+uvicorn main:app --reload
+
+# فحص الخدمة
+curl http://127.0.0.1:8000/health
+
+# توثيق تفاعلي
+http://127.0.0.1:8000/docs</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>تيا مابس — مشروع أولي لاستكشاف التراث الأردني.</span>
+      <a href="https://github.com/amutleq-tech/tia-maps">المستودع على GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
